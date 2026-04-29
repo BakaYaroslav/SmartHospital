@@ -21,7 +21,7 @@
                 if (int.TryParse(Console.ReadLine(), out count) && count > 0)
                     break;
                 Console.WriteLine("Palun sisesta korrektne arv!");
-            }
+            }  
 
             for (int i = 0; i < count; i++)
             {
