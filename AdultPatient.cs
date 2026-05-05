@@ -12,24 +12,13 @@ namespace SmartHospital
 
         public override void TakeMedicine()
         {
-            if (HealthLevel < 30)
-            {
-                Console.WriteLine($"{Name} raviplaan:");
-                Console.WriteLine("  - Morfiin 3x päevas");
-                Console.WriteLine("  - Antibiootikum 2x päevas");
-                Console.WriteLine("  - Paratsetamool 3x päevas");
-            }
-            else if (HealthLevel <= 70)
-            {
-                Console.WriteLine($"{Name} raviplaan:");
-                Console.WriteLine("  - Paratsetamool 2x päevas");
-                Console.WriteLine("  - Ibuprofeen 1x päevas");
-            }
-            else
-            {
-                Console.WriteLine($"{Name} raviplaan:");
-                Console.WriteLine("  - Vitamiin D 1x päevas");
-            }
+            base.TakeMedicine();
+
+            if (IsVip)
+                Console.WriteLine("  (VIP: isiklik terapeut)");
+
+            if (HealthLevel <= 50)
+                Console.WriteLine("  - Täiendav vitamiinide kompleks 1x päevas");
         }
     }
 }

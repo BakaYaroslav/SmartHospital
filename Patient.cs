@@ -10,6 +10,8 @@ namespace SmartHospital
 
         public string Illness { get; set; }
 
+        public bool IsVip { get; set; }
+
         private int _age;
         public int Age
         {
@@ -79,7 +81,43 @@ namespace SmartHospital
                 Console.WriteLine($"{Name}: Patsient paraneb jõudsalt.");
             }
         }
-        public abstract void TakeMedicine();
+        public virtual void TakeMedicine()
+        {
+            if (IsVip)
+              
+                Console.WriteLine($"\n[VIP] {Name} saab personaalse arsti ja eelisravi");
+
+            Disease? disease = DiseaseDatabase.Find(Illness);
+
+            if (disease != null)
+            {
+               
+                Console.WriteLine($"\n{Name} — diagnoos: {disease.Name}");
+               
+                Console.WriteLine("Ravi:");
+
+                foreach (var med in disease.Medicines)
+                {
+                    if (IsVip)
+                      
+                        Console.WriteLine("  - " + med + " (premium kvaliteet)");
+                    else
+                        Console.WriteLine("  - " + med);
+                }
+
+                int boost = IsVip ? disease.HealthBoost + 10 : disease.HealthBoost;
+                HealthLevel = Math.Min(100, HealthLevel + boost);
+
+              
+                Console.WriteLine($"Terviseseisund pärast ravi (healthLevel): {HealthLevel}");
+            }
+            else
+            {
+              
+                Console.WriteLine($"\n{Name} — haigust '{Illness}' ei tuvastatud.");
+                DiseaseDatabase.ShowAll();
+            }
+        }
 
 
 
